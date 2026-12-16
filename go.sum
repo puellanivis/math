@@ -2,3 +2,5 @@ github.com/puellanivis/breton v0.2.16 h1:2jA02gr+Ew8sYqFTehjyaTsV3Gd0O9hO2j3r/0b
 github.com/puellanivis/breton v0.2.16/go.mod h1:NlHQNkN8lwKlGPDQQqiWczdWF2Nu9HN/FbU+1WneVU4=
 golang.org/x/text v0.13.0 h1:ablQoSUd0tRdKxZewP80B+BaqeKJuVhuRxj/dkrun3k=
 golang.org/x/text v0.13.0/go.mod h1:TvPlkZtksWOMsz7fbANvkp4WM8x/WCo/om8BMLbz+aE=
+golang.org/x/text v0.45.0 h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=
+golang.org/x/text v0.45.0/go.mod h1:HyjXI45nxFL2/k49Jgo8aVuS9htpab6JRFtRaNntmaU=
