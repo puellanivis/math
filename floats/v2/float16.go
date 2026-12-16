@@ -47,7 +47,7 @@ func (x Float16WithRound[RND]) Bits() uint16 {
 
 // Returns the number converted to a native float32 type.
 func (x Float16WithRound[RND]) Float32() float32 {
-	return math.Float32frombits(uint32(convert[RND,binary32](binary16{}, x.datum)))
+	return math.Float32frombits(uint32(convert[RND, binary32](binary16{}, x.datum)))
 }
 
 // GoString returns the IEEE 754 binary representation formatted as a binary number,
@@ -214,10 +214,11 @@ func (x Float16WithRound[RND]) isNaN() bool {
 // NextUp returns the next representable floating-point value towards +Inf.
 //
 // Special cases are:
-//      NaN  → NaN
-//	+Inf → +Inf
-//	-Inf → MaxFloat16.Neg()
-//	±0   → SmallestNonZeroFloat16
+//
+//	     NaN  → NaN
+//		+Inf → +Inf
+//		-Inf → MaxFloat16.Neg()
+//		±0   → SmallestNonZeroFloat16
 func (x Float16WithRound[RND]) NextUp() Float16WithRound[RND] {
 	return bOpUnary(x, fnextUp)
 }
@@ -225,10 +226,11 @@ func (x Float16WithRound[RND]) NextUp() Float16WithRound[RND] {
 // NextDown returns the next representable floating-point value towards -Inf.
 //
 // Special cases are:
-//      NaN  → NaN
-//	+Inf → MaxFloat16
-//	-Inf → -Inf
-//	±0   → SmallestNonZeroFloat16.Neg()
+//
+//	     NaN  → NaN
+//		+Inf → MaxFloat16
+//		-Inf → -Inf
+//		±0   → SmallestNonZeroFloat16.Neg()
 func (x Float16WithRound[RND]) NextDown() Float16WithRound[RND] {
 	return bOpUnary(x, fnextDown)
 }

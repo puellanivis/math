@@ -39,7 +39,7 @@ func TestFloat16Numbers(t *testing.T) {
 		{"1p-21", 0x1p-21, 0x0008},
 		{"1p-22", 0x1p-22, 0x0004},
 		{"1p-23", 0x1p-23, 0x0002},
-		{"1p-24", 0x1p-24, 0x0001},     // smallest non-zero float16:  0b0_00000_0000000001:00
+		{"1p-24", 0x1p-24, 0x0001}, // smallest non-zero float16:  0b0_00000_0000000001:00
 
 		// These require at least one guard bit to round correctly.
 		{"1.8p-24", 0x1.8p-24, 0x0002}, // half rounds towards even:   0b0_00000_0000000001:10
@@ -52,11 +52,11 @@ func TestFloat16Numbers(t *testing.T) {
 		{"1.8p-25", 0x1.8p-25, 0x0001}, // greater than half rounds up 0b0_00000_0000000000:11
 
 		// There should be just enough easily available guard bits (exponent bits) to correctly round this.
- 		// 0b0_00000_0000000000:10001
+		// 0b0_00000_0000000000:10001
 		{"1p-25+guard", 0x1.1p-25, 0x0001},
 
 		// This should be just beyond the limit of easily available guard bits to round correctly.
- 		// 0b0_00000_0000000000:10000:1
+		// 0b0_00000_0000000000:10000:1
 		{"1p-25+guard", 0x1.08p-25, 0x0001},
 
 		// This is the limit of the bits of precision available in a float32 to round correctly.
@@ -135,7 +135,7 @@ func TestFloat16OpAdd(t *testing.T) {
 		{"tiny add -almost(tiny)", 0x1p-14, -0x1.ff8p-15, 0x0001},
 		{"nextDown(inf) add epsilon", 0x1.ffcp15, 0x1p4, 0x7c00}, // round towards even
 		{"big add big", 0x1p14, 0x1p14, 0x7800},
-		{"big.8 add big.8", 0x1.8p14, 0x1.8p14, 0x7a00}, // 0b0_11110_1000000000
+		{"big.8 add big.8", 0x1.8p14, 0x1.8p14, 0x7a00},                    // 0b0_11110_1000000000
 		{"nextDown(inf) add nexDown(inf)", 0x1.ffcp15, 0x1.ffcp15, 0x7c00}, // overflow to inf
 		{"+inf add +inf", posInf, posInf, 0x7c00},
 		{"-inf add -inf", negInf, negInf, 0xfc00},
@@ -205,7 +205,7 @@ func TestFloat16OpMul(t *testing.T) {
 		{"tiny mul -almost(tiny)", 0x1p-14, -0x1.ff8p-15, 0x8000},
 		{"nextDown(inf) mul 1", 0x1.ffcp15, 1, 0x7bff},
 		{"nextDown(inf) mul 1+epsilon_10_001", 0x1.ffcp15, 0x1.0022p0, 0x7c00}, // round towards even
-		{"nextDown(inf) mul nextDown(inf)", 0x1.ffcp15, 0x1.ffcp15, 0x7c00}, // test maximum overflow
+		{"nextDown(inf) mul nextDown(inf)", 0x1.ffcp15, 0x1.ffcp15, 0x7c00},    // test maximum overflow
 		{"+inf mul +inf", posInf, posInf, 0x7c00},
 		{"-inf mul -inf", negInf, negInf, 0x7c00},
 		{"+inf mul -inf", posInf, negInf, 0xfc00},
@@ -247,9 +247,9 @@ func TestFloat16OpMul(t *testing.T) {
 
 func TestFloat16OpMAdd(t *testing.T) {
 	type test struct {
-		name string
+		name    string
 		x, y, z float32
-		bits uint16
+		bits    uint16
 	}
 
 	negZ := math.Float32frombits(1 << 31)
@@ -260,9 +260,9 @@ func TestFloat16OpMAdd(t *testing.T) {
 
 	tests := []test{
 		{"zero mul zero add zero", 0, 0, 0, 0x0000},
-		{"1.555p0_squared - unrounded", 0x1.555p0, 0x1.555p0, -0x1.c6cp0, 0x1072 },
-		{"1.555p0_squared - rounded", 0x1.555p0, 0x1.555p0, -0x1.c70p0, 0x8f1c },
-		{"1.fffcp_squared - unrounded", 0x1.ffcp0, 0x1.ffcp0, -0x1.ff8p1, 0x0010 },
+		{"1.555p0_squared - unrounded", 0x1.555p0, 0x1.555p0, -0x1.c6cp0, 0x1072},
+		{"1.555p0_squared - rounded", 0x1.555p0, 0x1.555p0, -0x1.c70p0, 0x8f1c},
+		{"1.fffcp_squared - unrounded", 0x1.ffcp0, 0x1.ffcp0, -0x1.ff8p1, 0x0010},
 		{"e mul e add -e squared", math.E, math.E, -0x1.d90p2, 0x1400},
 		{"pi mul pi add -pi squared", math.Pi, math.Pi, -0x1.3bcp3, 0x9b80},
 		{"φ mul φ add -φ squared", math.Phi, math.Phi, -0x1.4f4p1, 0x919e},
@@ -277,7 +277,7 @@ func TestFloat16OpMAdd(t *testing.T) {
 			t.Logf("y: %+x: %#v", g, g)
 			t.Logf("z: %+x: %#v", h, h)
 
-			r32 := f.Float32() * g.Float32() + h.Float32()
+			r32 := f.Float32()*g.Float32() + h.Float32()
 			t.Logf("r32: %+.7x, %#v", r32, Float16FromFloat(r32))
 
 			xy := f.Mul(g)
@@ -370,5 +370,3 @@ func TestFloat16OpDiv(t *testing.T) {
 		})
 	}
 }
-
-

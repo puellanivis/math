@@ -240,7 +240,7 @@ func format[SPEC spec[D], D bits.Uint[D]](spec SPEC, x D, f fmt.State, verb rune
 
 	default:
 		if spec.width() <= 32 {
-			g := math.Float32frombits(uint32(convert[RoundTowardZero,binary32](spec, x).Uint()))
+			g := math.Float32frombits(uint32(convert[RoundTowardZero, binary32](spec, x).Uint()))
 			fmt.Fprintf(f, fmt.FormatString(f, verb), g)
 			return
 		}

@@ -138,6 +138,7 @@ func FMA[F Float[F]](x, y, z F) F {
 // Dim returns the maximum of x-y or 0.
 //
 // Special cases are:
+//
 //	Dim(+Inf, +Inf) = NaN
 //	Dim(-Inf, -Inf) = NaN
 //	Dim(x, NaN) = Dim(NaN, x) = NaN
@@ -148,6 +149,7 @@ func Dim[F Float[F]](x, y F) F {
 // Ceil returns the least integer value greater than or equal to x.
 //
 // Special cases are:
+//
 //	Ceil(±0) = ±0
 //	Ceil(±Inf) = ±Inf
 //	Ceil(NaN) = NaN
@@ -158,6 +160,7 @@ func Ceil[F Float[F]](x F) F {
 // Floor returns the greatest integer value less than or equal to x.
 //
 // Special cases are:
+//
 //	Floor(±0) = ±0
 //	Floor(±Inf) = ±Inf
 //	Floor(NaN) = NaN
@@ -168,6 +171,7 @@ func Floor[F Float[F]](x F) F {
 // Round returns the nearest integer, rounding half away from zero.
 //
 // Special cases are:
+//
 //	Round(±0) = ±0
 //	Round(±Inf) = ±Inf
 //	Round(NaN) = NaN
@@ -178,6 +182,7 @@ func Round[F Float[F]](x F) F {
 // RoundToEven returns the nearest integer, rounding ties to even.
 //
 // Special cases are:
+//
 //	Round(±0) = ±0
 //	Round(±Inf) = ±Inf
 //	Round(NaN) = NaN
@@ -188,6 +193,7 @@ func RoundToEven[F Float[F]](x F) F {
 // Trunc returns the integer value of x.
 //
 // Special cases are:
+//
 //	Trunc(±0) = ±0
 //	Trunc(±Inf) = ±Inf
 //	Trunc(NaN) = NaN
@@ -200,6 +206,7 @@ func Trunc[F Float[F]](x F) F {
 // with the absolute value of frac in the interval [½, 1).
 //
 // Special cases are:
+//
 //	FrExp(±0) = ±0, 0
 //	FrExp(±Inf) = ±Inf, 0
 //	FrExp(NaN) = NaN, 0
@@ -211,6 +218,7 @@ func FrExp[F Float[F]](f F) (frac F, exp int) {
 // It returns frac × 2**exp.
 //
 // Special cases are:
+//
 //	LdExp(±0, exp) = ±0
 //	LdExp(±Inf, exp) = ±Inf
 //	LdExp(NaN, exp) = NaN
@@ -221,6 +229,7 @@ func LdExp[F Float[F]](frac F, exp int) F {
 // ILogB returns the binary exponent of x as an integer.
 //
 // Special cases are:
+//
 //	ILogB(0) = MinInt32
 //	ILogB(±Inf) = MaxInt32
 //	ILogB(NaN) = MaxInt32

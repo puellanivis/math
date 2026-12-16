@@ -294,7 +294,7 @@ func renormXPrec[SPEC spec[D], D bits.Uint[D]](spec SPEC, exp int, mant, lo D) (
 
 	lz = min(lz, exp-1)
 
-	return exp - lz, mant.Shl(lz).Or(lo.Shr(spec.width()-lz))
+	return exp - lz, mant.Shl(lz).Or(lo.Shr(spec.width() - lz))
 }
 
 func renorm[SPEC spec[D], D bits.Uint[D]](spec SPEC, exp int, mant D) (int, D) {
@@ -579,7 +579,6 @@ func fdiv[RND RoundingMode, SPEC spec[D], D bits.Uint[D]](spec SPEC, x, y D) D {
 		return spec.inf(sx != sy)
 	}
 
-
 	f := primFromMag[RND](spec, sx, magx)
 	g := primFromMag[RND](spec, sy, magy)
 
@@ -612,7 +611,7 @@ func ftrunc[SPEC spec[D], D bits.Uint[D]](spec SPEC, x D) D {
 	}
 
 	// Drop the lowest mantissa-e bits, the fractional part, leaving only the integer part.
-	return x.AndNot(bits.Pow2m1[D](shift-exp))
+	return x.AndNot(bits.Pow2m1[D](shift - exp))
 }
 
 func fceil[SPEC spec[D], D bits.Uint[D]](spec SPEC, x D) D {

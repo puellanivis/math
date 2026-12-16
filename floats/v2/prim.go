@@ -6,23 +6,23 @@ import (
 	"github.com/puellanivis/math/bits/v2"
 )
 
-type prim[RND RoundingMode, SPEC spec[D], D bits.Uint[D]] struct{
+type prim[RND RoundingMode, SPEC spec[D], D bits.Uint[D]] struct {
 	sign bool
 	exp  int
 	mant D
 }
 
-func primFromMag[RND RoundingMode, SPEC spec[D], D bits.Uint[D]](spec SPEC, sign bool, mag D) prim[RND,SPEC,D] {
+func primFromMag[RND RoundingMode, SPEC spec[D], D bits.Uint[D]](spec SPEC, sign bool, mag D) prim[RND, SPEC, D] {
 	exp, mant := normExpMant(spec, mag)
 
-	return prim[RND,SPEC,D]{
+	return prim[RND, SPEC, D]{
 		sign: sign,
 		exp:  exp,
 		mant: mant,
 	}
 }
 
-func (x *prim[RND,SPEC,D]) cmp(y *prim[RND,SPEC,D]) int {
+func (x *prim[RND, SPEC, D]) cmp(y *prim[RND, SPEC, D]) int {
 	if d := cmp.Compare(x.exp, y.exp); d != 0 {
 		return d
 	}
@@ -30,20 +30,20 @@ func (x *prim[RND,SPEC,D]) cmp(y *prim[RND,SPEC,D]) int {
 	return x.mant.Cmp(y.mant)
 }
 
-func (x *prim[RND,SPEC,D]) shr(spec SPEC, k int) {
+func (x *prim[RND, SPEC, D]) shr(spec SPEC, k int) {
 	x.mant = rndShr(x.mant, k)
 }
 
-func (x *prim[RND,SPEC,D]) renorm(spec SPEC) {
+func (x *prim[RND, SPEC, D]) renorm(spec SPEC) {
 	// no extra precision renorm necessary
 }
 
-func (x *prim[RND,SPEC,D]) add(spec SPEC, y *prim[RND,SPEC,D]) *prim[RND,SPEC,D] {
+func (x *prim[RND, SPEC, D]) add(spec SPEC, y *prim[RND, SPEC, D]) *prim[RND, SPEC, D] {
 	if x.cmp(y) < 0 {
 		x, y = y, x
 	}
 
-	y.shr(spec, x.exp - y.exp)
+	y.shr(spec, x.exp-y.exp)
 
 	if x.sign != y.sign {
 		var borrow D
@@ -66,21 +66,21 @@ func (x *prim[RND,SPEC,D]) add(spec SPEC, y *prim[RND,SPEC,D]) *prim[RND,SPEC,D]
 	return x
 }
 
-func (x *prim[RND,SPEC,D]) mul(spec SPEC, y *prim[RND,SPEC,D]) *prim[RND,SPEC,D] {
+func (x *prim[RND, SPEC, D]) mul(spec SPEC, y *prim[RND, SPEC, D]) *prim[RND, SPEC, D] {
 	x.sign = x.sign != y.sign
 	x.exp += y.exp - spec.expBias() + 1
 	var lo D
 	x.mant, lo = bits.Mul(x.mant, y.mant)
 
 	if !x.mant.Test(spec.implicitBit()) {
-		x.mant = x.mant.Shl(1).Or(lo.Shr(spec.width()-1))
+		x.mant = x.mant.Shl(1).Or(lo.Shr(spec.width() - 1))
 		x.exp--
 	}
 
 	return x
 }
 
-func (x *prim[RND,SPEC,D]) div(spec SPEC, y *prim[RND,SPEC,D]) *prim[RND,SPEC,D] {
+func (x *prim[RND, SPEC, D]) div(spec SPEC, y *prim[RND, SPEC, D]) *prim[RND, SPEC, D] {
 	x.sign = x.sign != y.sign
 	x.exp -= y.exp - spec.expBias() + 1
 
@@ -99,7 +99,7 @@ func (x *prim[RND,SPEC,D]) div(spec SPEC, y *prim[RND,SPEC,D]) *prim[RND,SPEC,D]
 	return x
 }
 
-func (x prim[RND,SPEC,D]) encode(spec SPEC) D {
+func (x prim[RND, SPEC, D]) encode(spec SPEC) D {
 	var rnd RND
 	return rndEncode(rnd, spec, x.sign, x.exp, x.mant)
 }

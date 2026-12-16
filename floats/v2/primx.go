@@ -6,24 +6,24 @@ import (
 	"github.com/puellanivis/math/bits/v2"
 )
 
-type primx[RND RoundingMode, SPEC spec[D], D bits.Uint[D]] struct{
+type primx[RND RoundingMode, SPEC spec[D], D bits.Uint[D]] struct {
 	sign bool
 	exp  int
 	mant D
 	lo   D
 }
 
-func primxFromMag[RND RoundingMode, SPEC spec[D], D bits.Uint[D]](spec SPEC, sign bool, mag D) primx[RND,SPEC,D] {
+func primxFromMag[RND RoundingMode, SPEC spec[D], D bits.Uint[D]](spec SPEC, sign bool, mag D) primx[RND, SPEC, D] {
 	exp, mant := normExpMant(spec, mag)
 
-	return primx[RND,SPEC,D]{
+	return primx[RND, SPEC, D]{
 		sign: sign,
 		exp:  exp,
 		mant: mant,
 	}
 }
 
-func (x *primx[RND,SPEC,D]) cmp(y *primx[RND,SPEC,D]) int {
+func (x *primx[RND, SPEC, D]) cmp(y *primx[RND, SPEC, D]) int {
 	if d := cmp.Compare(x.exp, y.exp); d != 0 {
 		return d
 	}
@@ -35,12 +35,12 @@ func (x *primx[RND,SPEC,D]) cmp(y *primx[RND,SPEC,D]) int {
 	return x.lo.Cmp(y.lo)
 }
 
-func (x *primx[RND,SPEC,D]) shr(spec SPEC, k int) {
+func (x *primx[RND, SPEC, D]) shr(spec SPEC, k int) {
 	x.lo = rndShr(x.lo, k).Or(x.mant.Shl(spec.width() - k))
 	x.mant = x.mant.Shr(k)
 }
 
-func (x *primx[RND,SPEC,D]) renorm(spec SPEC) {
+func (x *primx[RND, SPEC, D]) renorm(spec SPEC) {
 	if x.lo.IsZero() {
 		// No extra-precision renorm necessary.
 		return
@@ -49,12 +49,12 @@ func (x *primx[RND,SPEC,D]) renorm(spec SPEC) {
 	x.exp, x.mant = renormXPrec(spec, x.exp, x.mant, x.lo)
 }
 
-func (x *primx[RND,SPEC,D]) add(spec SPEC, y *primx[RND,SPEC,D]) *primx[RND,SPEC,D] {
+func (x *primx[RND, SPEC, D]) add(spec SPEC, y *primx[RND, SPEC, D]) *primx[RND, SPEC, D] {
 	if x.cmp(y) < 0 {
 		x, y = y, x
 	}
 
-	y.shr(spec, x.exp - y.exp)
+	y.shr(spec, x.exp-y.exp)
 
 	if x.sign != y.sign {
 		var borrow D
@@ -85,13 +85,13 @@ func (x *primx[RND,SPEC,D]) add(spec SPEC, y *primx[RND,SPEC,D]) *primx[RND,SPEC
 	return x
 }
 
-func (x *primx[RND,SPEC,D]) mul(spec SPEC, y *primx[RND,SPEC,D]) *primx[RND,SPEC,D] {
+func (x *primx[RND, SPEC, D]) mul(spec SPEC, y *primx[RND, SPEC, D]) *primx[RND, SPEC, D] {
 	x.sign = x.sign != y.sign
 	x.exp += y.exp - spec.expBias() + 1
 	x.mant, x.lo = bits.Mul(x.mant, y.mant)
 
 	if !x.mant.Test(spec.implicitBit()) {
-		x.mant = x.mant.Shl(1).Or(x.lo.Shr(spec.width()-1))
+		x.mant = x.mant.Shl(1).Or(x.lo.Shr(spec.width() - 1))
 		x.lo = x.lo.Shl(1)
 		x.exp--
 	}
@@ -99,7 +99,7 @@ func (x *primx[RND,SPEC,D]) mul(spec SPEC, y *primx[RND,SPEC,D]) *primx[RND,SPEC
 	return x
 }
 
-func (x *primx[RND,SPEC,D]) div(spec SPEC, y *primx[RND,SPEC,D]) *primx[RND,SPEC,D] {
+func (x *primx[RND, SPEC, D]) div(spec SPEC, y *primx[RND, SPEC, D]) *primx[RND, SPEC, D] {
 	x.sign = x.sign != y.sign
 	x.exp -= y.exp - spec.expBias() + 1
 
@@ -119,7 +119,7 @@ func (x *primx[RND,SPEC,D]) div(spec SPEC, y *primx[RND,SPEC,D]) *primx[RND,SPEC
 	return x
 }
 
-func (x primx[RND,SPEC,D]) encode(spec SPEC) D {
+func (x primx[RND, SPEC, D]) encode(spec SPEC) D {
 	if !x.lo.IsZero() {
 		x.mant = x.mant.Or(bits.To[D](1))
 	}

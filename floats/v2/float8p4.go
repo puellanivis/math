@@ -47,7 +47,7 @@ func (x Float8p4WithRound[RND]) Bits() uint8 {
 
 // Returns the number converted to a native float32 type.
 func (x Float8p4WithRound[RND]) Float32() float32 {
-	return math.Float32frombits(uint32(convert[RND,binary32](binary8p4{}, x.datum)))
+	return math.Float32frombits(uint32(convert[RND, binary32](binary8p4{}, x.datum)))
 }
 
 // GoString returns the IEEE 754 binary representation formatted as a binary number,
@@ -214,10 +214,11 @@ func (x Float8p4WithRound[RND]) isNaN() bool {
 // NextUp returns the next representable floating-point value towards +Inf.
 //
 // Special cases are:
-//      NaN  → NaN
-//	+Inf → +Inf
-//	-Inf → MaxFloat8p4.Neg()
-//	±0   → SmallestNonZeroFloat8p4
+//
+//	     NaN  → NaN
+//		+Inf → +Inf
+//		-Inf → MaxFloat8p4.Neg()
+//		±0   → SmallestNonZeroFloat8p4
 func (x Float8p4WithRound[RND]) NextUp() Float8p4WithRound[RND] {
 	return bOpUnary(x, fnextUp)
 }
@@ -225,10 +226,11 @@ func (x Float8p4WithRound[RND]) NextUp() Float8p4WithRound[RND] {
 // NextDown returns the next representable floating-point value towards -Inf.
 //
 // Special cases are:
-//      NaN  → NaN
-//	+Inf → MaxFloat8p4
-//	-Inf → -Inf
-//	±0   → SmallestNonZeroFloat8p4.Neg()
+//
+//	     NaN  → NaN
+//		+Inf → MaxFloat8p4
+//		-Inf → -Inf
+//		±0   → SmallestNonZeroFloat8p4.Neg()
 func (x Float8p4WithRound[RND]) NextDown() Float8p4WithRound[RND] {
 	return bOpUnary(x, fnextDown)
 }
