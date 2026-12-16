@@ -52,7 +52,7 @@ func (Bits16) Dec(x uint16) uint16 {
 
 // Mul is bits.Mul16.
 func (Bits16) Mul(x, y uint16) (hi, lo uint16) {
-	tmp := uint32(x) * uint32(y)
+	tmp := uint(x) * uint(y)
 	hi, lo = uint16(tmp>>16), uint16(tmp)
 	return
 }
@@ -62,8 +62,8 @@ func (Bits16) Div(hi, lo, y uint16) (quo, rem uint16) {
 	if y != 0 && y <= hi {
 		panic("integer overflow")
 	}
-	z := uint32(hi)<<16 | uint32(lo)
-	quo, rem = uint16(z/uint32(y)), uint16(z%uint32(y))
+	z := uint(hi)<<16 | uint(lo)
+	quo, rem = uint16(z/uint(y)), uint16(z%uint(y))
 	return
 }
 
