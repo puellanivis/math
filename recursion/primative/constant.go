@@ -7,17 +7,17 @@ import (
 
 type constant uint
 
-// Zero is the 0-ary function that returns 0.
+// Zero is the nullary function that returns 0.
 const Zero constant = 0
 
-// Constant returns a 0-ary function that returns the given value c.
+// Constant returns a nullary function that returns the given value c.
 func Constant(c uint) Func {
 	return Name(fmt.Sprintf("%d", c), constant(c))
 }
 
 func (c constant) Apply(x ...uint) uint {
 	if len(x) != 0 {
-		panic(fmt.Sprintf("Constant is 0-ary, was given %d inputs", len(x)))
+		panic(fmt.Sprintf("Constant is nullary, was given %d inputs", len(x)))
 	}
 
 	return uint(c)
@@ -27,7 +27,7 @@ func (c constant) Ary() uint {
 	return 0
 }
 
-// String returns a constant in the form of calls of successor upon the Zero 0-ary function.
+// String returns a constant in the form of calls of successor upon the Zero nullary function.
 func (c constant) String() string {
 	return fmt.Sprintf("%s0%s", strings.Repeat("S(", int(c)), strings.Repeat(")", int(c)))
 }

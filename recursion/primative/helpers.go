@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-// SetTest returns a 1-ary function that returns true if the argument is in the set S.
+// SetTest returns a unary function that returns true if the argument is in the set S.
 //	f_{S}(x) = { 1   if x ∈ S,
 //	           { 0   otherwise,
 func SetTest(S ...uint) Func {
@@ -40,7 +40,7 @@ func endExtend(f Func, n uint) Func {
 	}
 
 	if k == 0 {
-		// If we’re extending a 0-ary function, then it doesn’t matter what order we work in.
+		// If we’re extending a nullary function, then it doesn’t matter what order we work in.
 		// So, just use the function we’ve already developed.
 		return Extend(f, n)
 	}
@@ -91,10 +91,10 @@ func Extend(f Func, n uint) Func {
 	}
 
 	if k == 0 {
-		// We cannot compose a 0-ary function to anything but itself.
-		// However, we can recurse on a single value such that base case is the 0-ary function,
+		// We cannot compose a nullary function to anything but itself.
+		// However, we can recurse on a single value such that base case is the nullary function,
 		// and each recursion returns the results of the last.
-		// At this point, we now have a 1-ary function.
+		// At this point, we now have a unary function.
 		// And THAT function, _can_ be composed via projections into an n-ary function.
 		return Extend(Recurse(f, Project(2, 1)), n)
 	}
@@ -126,7 +126,7 @@ func PredicateArgs(f Func) Func {
 func Reverse(f Func) Func {
 	n := f.Ary()
 
-	// special case: if f is 1-ary, or 0-ary, there there is no reversal necessary
+	// special case: if f is unary, or nullary, there there is no reversal necessary
 	if n <= 1 {
 		return f
 	}

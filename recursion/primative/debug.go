@@ -20,7 +20,7 @@ func format(f Func, s fmt.State, verb rune) {
 			}
 
 			if f, ok := f.(verboser); ok {
-				fmt.Fprintf(s, f.Verbose(prec))
+				fmt.Fprint(s, f.Verbose(prec))
 				return
 			}
 		}
