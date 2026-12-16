@@ -2,7 +2,7 @@ package bits
 
 // Uint defines a constraint on available unsigned ints supported.
 type Uint interface {
-	Uint16 | uint32 | Uint64 | Uint128
+	Uint16 | Uint32 | Uint64 | Uint128
 }
 
 // Bits defines a generic interface of operations upon a Uint.
